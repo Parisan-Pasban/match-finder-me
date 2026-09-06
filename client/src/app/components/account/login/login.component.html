@@ -1,0 +1,22 @@
+<section>
+    <form>
+        <h1>Login Your Account</h1>
+
+        <mat-form-field appearance="outline">
+            <mat-label>User Name</mat-label>
+            <input type="text" [formControl]="UserNameCtrl" matInput placeholder="Your UserName" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input type="text" [formControl]="PasswordCtrl" matInput placeholder="Your Password" />
+        </mat-form-field>
+
+        <button (click)="login()" mat-raised-button [disabled]="loginFg.invalid">
+            Login
+        </button>
+
+        <p>userName: {{ userRes?.userName }}</p>
+        <p>age: {{ userRes?.age }}</p>
+    </form>
+</section>

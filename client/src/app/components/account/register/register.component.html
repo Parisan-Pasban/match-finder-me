@@ -1,0 +1,54 @@
+<section>
+    <form>
+        <h1>Register Your Account</h1>
+
+        <mat-radio-group aria-label="Select an option" [formControl]="GenderCtrl">
+            <span>Gender:</span>
+            <mat-radio-button value="female">Female</mat-radio-button>
+            <mat-radio-button value="male">Male</mat-radio-button>
+        </mat-radio-group>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input type="email" [formControl]="EmailCtrl" matInput placeholder="Enter Your Email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>User Name</mat-label>
+            <input type="text" [formControl]="UserNameCtrl" matInput placeholder="Your UserName" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input type="text" [formControl]="PasswordCtrl" matInput placeholder="Your Password" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Confirm-Password</mat-label>
+            <input type="text" [formControl]="ConfirmPasswordCtrl" matInput placeholder="Your ConfirmPassword" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Age</mat-label>
+            <input type="number" [formControl]="AgeCtrl" matInput placeholder="Your Age" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>City</mat-label>
+            <input type="text" [formControl]="CityCtrl" matInput placeholder="Your City" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Country</mat-label>
+            <input type="text" [formControl]="CountryCtrl" matInput placeholder="Your Country" />
+        </mat-form-field>
+
+        <button (click)="register()" mat-raised-button>Register</button>
+
+        <p>
+            userName: {{ userRes?.userName }}
+            <br>
+            age: {{ userRes?.age }}
+        </p>
+    </form>
+</section>
