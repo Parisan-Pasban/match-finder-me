@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { AccountService } from '../../../services/account.service';
 import { Observable } from 'rxjs';
 import { LoggedIn } from '../../../models/logged-in.model';
@@ -9,10 +9,14 @@ import { LoggedIn } from '../../../models/logged-in.model';
   templateUrl: './member-list.component.html',
   styleUrl: './member-list.component.scss'
 })
-export class MemberListComponent {
-  accountService = inject(AccountService);
+export class MemberListComponent implements OnInit {
+accountService = inject(AccountService);
 
   members: LoggedIn[] | undefined
+
+  ngOnInit(): void {
+    this.getAll();
+  }
 
   getAll(): void {
     let allMembers$: Observable<LoggedIn[]> = this.accountService.getAll();
