@@ -1,1 +1,6 @@
-<p>member-list works!</p>
+@for (member of members; track $index) {
+<div class="card">
+    <span>{{member.userName}}</span>
+    <span>{{member.age}}</span>
+</div>
+}

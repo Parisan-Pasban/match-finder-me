@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AccountService } from '../../../services/account.service';
+import { Observable } from 'rxjs';
+import { LoggedIn } from '../../../models/logged-in.model';
 
 @Component({
   selector: 'app-member-list',
@@ -7,5 +10,19 @@ import { Component } from '@angular/core';
   styleUrl: './member-list.component.scss'
 })
 export class MemberListComponent {
+  accountService = inject(AccountService);
 
+  members: LoggedIn[] | undefined
+
+  getAll(): void {
+    let allMembers$: Observable<LoggedIn[]> = this.accountService.getAll();
+
+    allMembers$.subscribe({
+      next: (res) => {
+        console.log(res);
+
+        this.members = res;
+      },
+    });
+  }
 }

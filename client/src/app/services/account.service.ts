@@ -14,13 +14,21 @@ export class AccountService {
   private _baseApiUrl: string = 'http://localhost:5000/api/account/';
 
   register(userInput: AppUser): Observable<LoggedIn> {
-    let result$ = this._http.post<LoggedIn>(this._baseApiUrl + 'register', userInput);
+    let result$: Observable<LoggedIn> = this._http.post<LoggedIn>(this._baseApiUrl + 'register', userInput);
 
     return result$;
   }
 
   login(userInput: Login): Observable<LoggedIn> {
-    let result$ = this._http.post<LoggedIn>(this._baseApiUrl + 'login', userInput);
+    let result$: Observable<LoggedIn> = this._http.post<LoggedIn>(this._baseApiUrl + 'login', userInput);
+
+    return result$;
+  }
+
+  getAll(): Observable<LoggedIn[]> {
+    let result$: Observable<LoggedIn[]> = this._http.get<LoggedIn[]>(
+      'http://localhost:5000/api/member/get-all'
+    );
 
     return result$;
   }
