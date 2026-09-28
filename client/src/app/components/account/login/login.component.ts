@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
-import { ReactiveFormsModule, FormsModule, FormBuilder, FormControl } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -22,7 +22,7 @@ import { RouterLink } from "@angular/router";
     MatButtonModule,
     MatRadioModule,
     RouterLink
-],
+  ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
@@ -34,8 +34,8 @@ export class LoginComponent {
   userRes: LoggedIn | undefined;
 
   loginFg = this.fB.group({
-    userNameCtrl: '',
-    passwordCtrl: '',
+    userNameCtrl: ['', Validators.required],
+    passwordCtrl: ['', Validators.required],
   });
 
   get UserNameCtrl(): FormControl {
@@ -45,7 +45,7 @@ export class LoginComponent {
   get PasswordCtrl(): FormControl {
     return this.loginFg.get('passwordCtrl') as FormControl;
   }
-  
+
   login(): void {
     let userIn: Login = {
       userName: this.UserNameCtrl.value,
@@ -54,6 +54,10 @@ export class LoginComponent {
 
     this.accountService.login(userIn).subscribe({
       next: (res: LoggedIn) => {
+        let userIn = JSON.stringify(res)
+
+        localStorage.setItem('userInput:', userIn);
+
         console.log(res);
 
         this.userRes = res;

@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { LoggedIn } from '../../../models/logged-in.model';
 import { HttpClient } from '@angular/common/http';
-import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AppUser } from '../../../models/app-user.model';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -33,14 +33,14 @@ export class RegisterComponent {
 
   // #region registerFg
   registerFg = this.fB.group({
-    emailCtrl: '',
-    userNameCtrl: '',
-    passwordCtrl: '',
-    confirmPasswordCtrl: '',
-    ageCtrl: '',
-    genderCtrl: '',
-    cityCtrl: '',
-    countryCtrl: '',
+    emailCtrl: ['', Validators.required],
+    userNameCtrl: ['', Validators.required],
+    passwordCtrl: ['', Validators.required],
+    confirmPasswordCtrl: ['', Validators.required],
+    ageCtrl: ['', Validators.required],
+    genderCtrl: ['', Validators.required],
+    cityCtrl: ['', Validators.required],
+    countryCtrl: ['', Validators.required],
   });
 
   get EmailCtrl(): FormControl {
@@ -89,9 +89,14 @@ export class RegisterComponent {
 
     this.accountService.register(appUser).subscribe({
       next: (res: LoggedIn) => {
+        let userIn = JSON.stringify(res);
+
+        localStorage.setItem('userInput:', userIn);
+
         console.log(res);
 
         this.userRes = res;
+
       }
     });
   }

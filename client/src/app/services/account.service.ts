@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { LoggedIn } from '../models/logged-in.model';
 import { AppUser } from '../models/app-user.model';
 import { Login } from '../models/login.model';
+import { Member } from '../models/member.model';
 
 @Injectable({
   providedIn: 'root',
@@ -25,8 +26,8 @@ export class AccountService {
     return result$;
   }
 
-  getAll(): Observable<LoggedIn[]> {
-    let result$: Observable<LoggedIn[]> = this._http.get<LoggedIn[]>(
+  getAll(): Observable<Member[]> {
+    let result$: Observable<Member[]> = this._http.get<Member[]>(
       'http://localhost:5000/api/member/get-all'
     );
 

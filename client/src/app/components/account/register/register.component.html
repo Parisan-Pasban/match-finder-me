@@ -43,12 +43,7 @@
             <input type="text" [formControl]="CountryCtrl" matInput placeholder="Your Country" />
         </mat-form-field>
 
-        <button (click)="register()" mat-raised-button>Register</button>
-
-        <p>
-            userName: {{ userRes?.userName }}
-            <br>
-            age: {{ userRes?.age }}
-        </p>
+        <button (click)="register()" [disabled]="registerFg.invalid" routerLink="/members/member-list"
+            mat-raised-button>Register</button>
     </form>
 </section>

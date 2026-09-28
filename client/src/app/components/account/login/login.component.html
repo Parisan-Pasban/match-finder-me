@@ -12,10 +12,7 @@
             <input type="text" [formControl]="PasswordCtrl" matInput placeholder="Your Password" />
         </mat-form-field>
 
-        <button (click)="login()" routerLink="/members/member-list" mat-raised-button [disabled]="loginFg.invalid">Login
-        </button>
-
-        <p>userName: {{ userRes?.userName }}</p>
-        <p>age: {{ userRes?.age }}</p>
+        <button (click)="login()" routerLink="/members/member-list" mat-raised-button
+            [disabled]="loginFg.invalid">Login</button>
     </form>
 </section>

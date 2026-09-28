@@ -1,6 +1,41 @@
-@for (member of members; track $index) {
-<div class="card">
-    <span>{{member.userName}}</span>
-    <span>{{member.age}}</span>
-</div>
-}
+<section class="container">
+    <h1>Find Your Beloved One!</h1>
+
+    <div class="members-container">
+        @for (member of members; track $index) {
+        <mat-card class="card">
+            <div class="card-img">
+                <img src="images/member.jpg" alt="member" />
+
+                <ul class="user-icons">
+                    <li>
+                        <button mat-mini-fab class="first">
+                            <mat-icon>person_add</mat-icon>
+                        </button>
+                    </li>
+
+                    <li>
+                        <button mat-mini-fab class="second">
+                            <mat-icon>favorite</mat-icon>
+                        </button>
+                    </li>
+
+                    <li>
+                        <button mat-mini-fab class="third">
+                            <mat-icon>mail</mat-icon>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <mat-card-header>
+                <div class="title">
+                    <mat-icon>boy</mat-icon>
+                </div>
+
+                                    <mat-card-subtitle>{{ member.city }}</mat-card-subtitle>
+                                </mat-card-header>
+        </mat-card>
+        }
+    </div>
+</section>

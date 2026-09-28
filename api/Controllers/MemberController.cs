@@ -9,7 +9,7 @@ namespace api.Controllers;
 public class MemberController(IMemberRepository memberRepository) : BaseApiController
 {
     [HttpGet("get-all")]
-    public async Task<ActionResult<List<LoggedInDto>>> GetAll(CancellationToken cancellationToken)
+    public async Task<ActionResult<List<MemberDto>>> GetAll(CancellationToken cancellationToken)
     {
         List<AppUser>? appUsers = await memberRepository.GetAllAsync(cancellationToken);
 
@@ -18,31 +18,35 @@ public class MemberController(IMemberRepository memberRepository) : BaseApiContr
             return NoContent();
         }
 
-        List<LoggedInDto> loggedInDtos = [];
+        List<MemberDto> MemberDtos = [];
 
         foreach (AppUser user in appUsers)
         {
-            LoggedInDto userDto = new LoggedInDto(
+            MemberDto userDto = new MemberDto(
+             Email: user.Email,
                 UserName: user.UserName,
-                Age: user.Age
+                Age: user.Age,
+                Gender: user.Gender,
+                City: user.City,
+                Country: user.Country
             );
 
-            loggedInDtos.Add(userDto);
+            MemberDtos.Add(userDto);
         }
 
-        return loggedInDtos;
+        return MemberDtos;
     }
 
     [HttpGet("get-by-username/{userInput}")]
     public async Task<ActionResult<MemberDto>> GetByUserName(string userInput, CancellationToken cancellationToken)
     {
-        MemberDto? memberDto = await memberRepository.GetByUserNameAsync(userInput, cancellationToken);
+        MemberDto? MemberDto = await memberRepository.GetByUserNameAsync(userInput, cancellationToken);
 
-        if (memberDto is null)
+        if (MemberDto is null)
         {
             return NotFound("User not found!");
         }
 
-        return memberDto;
+        return MemberDto;
     }
 }
