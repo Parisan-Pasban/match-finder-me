@@ -1,0 +1,23 @@
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+}
+section form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 25rem;
+  border: 1px solid rgb(172, 172, 172);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin: 2rem;
+}
+section mat-form-field {
+  min-width: 20rem;
+}
+section p {
+  color: red;
+}/*# sourceMappingURL=login.component.css.map */

@@ -1,0 +1,15 @@
+.page .container {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.page header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.page main {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}/*# sourceMappingURL=app.component.css.map */
