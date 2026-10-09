@@ -32,7 +32,7 @@ export class RegisterComponent {
   fB = inject(FormBuilder);
   accountService = inject(AccountService);
 
-  userRes: LoggedIn | undefined;
+  userRes: LoggedIn | undefined | null;
 
   // #region registerFg
   registerFg = this.fB.group({
@@ -91,11 +91,7 @@ export class RegisterComponent {
     };
 
     this.accountService.register(appUser).subscribe({
-      next: (res: LoggedIn) => {
-        let userIn = JSON.stringify(res);
-
-        localStorage.setItem('userInput:', userIn);
-
+      next: (res: LoggedIn | null) => {
         console.log(res);
 
         this.userRes = res;

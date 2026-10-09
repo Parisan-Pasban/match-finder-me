@@ -31,7 +31,7 @@ export class LoginComponent {
   fB = inject(FormBuilder);
   accountService = inject(AccountService);
 
-  userRes: LoggedIn | undefined;
+  userRes: LoggedIn | undefined | null;
 
   loginFg = this.fB.group({
     userNameCtrl: ['', Validators.required],
@@ -53,11 +53,7 @@ export class LoginComponent {
     };
 
     this.accountService.login(userIn).subscribe({
-      next: (res: LoggedIn) => {
-        let userIn = JSON.stringify(res)
-
-        localStorage.setItem('userInput:', userIn);
-
+      next: (res: LoggedIn | null) => {
         console.log(res);
 
         this.userRes = res;

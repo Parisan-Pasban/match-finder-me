@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { LoggedIn } from '../models/logged-in.model';
 import { AppUser } from '../models/app-user.model';
 import { Login } from '../models/login.model';
@@ -14,14 +14,30 @@ export class AccountService {
 
   private _baseApiUrl: string = 'http://localhost:5000/api/account/';
 
-  register(userInput: AppUser): Observable<LoggedIn> {
-    let result$: Observable<LoggedIn> = this._http.post<LoggedIn>(this._baseApiUrl + 'register', userInput);
+  register(userInput: AppUser): Observable<LoggedIn | null> {
+    let result$: Observable<LoggedIn | null> = this._http.post<LoggedIn>(this._baseApiUrl + 'register', userInput).pipe(map(res => {
+      if (res) {
+        this.setCurrentUser(res);
+
+        return res;
+      }
+
+      return null;
+    }))
 
     return result$;
   }
 
-  login(userInput: Login): Observable<LoggedIn> {
-    let result$: Observable<LoggedIn> = this._http.post<LoggedIn>(this._baseApiUrl + 'login', userInput);
+  login(userInput: Login): Observable<LoggedIn | null> {
+    let result$: Observable<LoggedIn | null> = this._http.post<LoggedIn>(this._baseApiUrl + 'login', userInput).pipe(map(res => {
+      if (res) {
+        this.setCurrentUser(res);
+
+        return res;
+      }
+
+      return null;
+    }));
 
     return result$;
   }
@@ -32,5 +48,9 @@ export class AccountService {
     );
 
     return result$;
+  }
+
+  setCurrentUser(loggedInUser: LoggedIn): void {
+    localStorage.setItem('userInput', JSON.stringify(loggedInUser));
   }
 }
