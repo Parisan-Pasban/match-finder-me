@@ -35,7 +35,7 @@ public class AccountController(IAccountRepository accountRepository) : BaseApiCo
 
         if (loggedInDto is null)
         {
-            return Unauthorized("Email or Password is wrong");
+            return Unauthorized("UserName or Password is wrong");
         }
 
         return loggedInDto;
