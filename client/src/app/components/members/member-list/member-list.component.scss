@@ -84,3 +84,67 @@ $card_size: 9rem;
         }
     }
 }
+
+@media screen and (max-width: 480px) {
+    $card_size: 7rem;
+
+    .container {
+        padding: 0 12px;
+
+        .members-container {
+            gap: 1rem;
+            margin-top: 1rem;
+
+            .card {
+                max-width: $card_size;
+
+                .card-img {
+                    img {
+                        width: $card_size;
+                        height: $card_size;
+                    }
+
+                    .user-icons {
+                        min-width: $card_size;
+                        gap: 0;
+
+                        li {
+                            button {
+                                min-width: 28px;
+                                width: 28px;
+                                height: 28px;
+                                padding: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    $card_size: 8rem;
+
+    .container {
+        .members-container {
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+
+            .card {
+                max-width: $card_size;
+
+                .card-img {
+                    img {
+                        width: $card_size;
+                        height: $card_size;
+                    }
+
+                    .user-icons {
+                        min-width: $card_size;
+                    }
+                }
+            }
+        }
+    }
+}

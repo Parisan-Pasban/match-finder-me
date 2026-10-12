@@ -1,16 +1,18 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { LoggedIn } from '../models/logged-in.model';
 import { AppUser } from '../models/app-user.model';
 import { Login } from '../models/login.model';
 import { Member } from '../models/member.model';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AccountService {
   private _http = inject(HttpClient);
+  platformId = inject(PLATFORM_ID);
 
   private _baseApiUrl: string = 'http://localhost:5000/api/account/';
 
@@ -51,6 +53,15 @@ export class AccountService {
   }
 
   setCurrentUser(loggedInUser: LoggedIn): void {
-    localStorage.setItem('userInput', JSON.stringify(loggedInUser));
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('userInput', JSON.stringify(loggedInUser));
+    }
+  }
+
+  logout(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.clear();
+
+    }
   }
 }

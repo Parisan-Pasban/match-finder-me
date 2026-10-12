@@ -9,11 +9,57 @@ mat-toolbar {
             text-decoration: none;
             display: flex;
             justify-content: center;
+            align-items: center;
         }
     }
 
     .right {
         display: flex;
         gap: 6px;
+    }
+
+    .logout {
+        background-color: red;
+        color: #fff;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    mat-toolbar {
+        padding: 0 8px;
+        min-height: 56px;
+
+        .left {
+            .brand {
+                font-size: 16px;
+            }
+        }
+
+        .right {
+            gap: 2px;
+        }
+
+        button {
+            font-size: 12px;
+            padding: 0 8px;
+            min-width: 0;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    mat-toolbar {
+        padding: 0 12px;
+
+        .left {
+            .brand {
+                font-size: 18px;
+            }
+        }
+
+        .right {
+            gap: 4px;
+        }
+
     }
 }
