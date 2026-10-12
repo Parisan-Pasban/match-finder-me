@@ -18,9 +18,9 @@ import { AccountService } from '../../services/account.service';
   styleUrl: './navbar.component.scss',
 })
 export class NavbarComponent {
-  accountServies = inject(AccountService);
+  accountService = inject(AccountService);
 
   logout(): void {
-    this.accountServies.logout();
+    this.accountService.logout();
   }
 }
