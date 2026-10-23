@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
-import { LoggedIn } from '../../../models/logged-in.model';
+import { LoggedInUser } from '../../../models/logged-in.model';
 import { Login } from '../../../models/login.model';
 import { AccountService } from '../../../services/account.service';
 import { RouterLink } from "@angular/router";
@@ -31,7 +31,7 @@ export class LoginComponent {
   fB = inject(FormBuilder);
   accountService = inject(AccountService);
 
-  userRes: LoggedIn | undefined | null;
+  userRes: LoggedInUser | undefined | null;
 
   loginFg = this.fB.group({
     userNameCtrl: ['', Validators.required],
@@ -53,7 +53,7 @@ export class LoginComponent {
     };
 
     this.accountService.login(userIn).subscribe({
-      next: (res: LoggedIn | null) => {
+      next: (res: LoggedInUser | null) => {
         console.log(res);
 
         this.userRes = res;

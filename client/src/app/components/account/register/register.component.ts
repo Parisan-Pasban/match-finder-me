@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { LoggedIn } from '../../../models/logged-in.model';
+import { LoggedInUser } from '../../../models/logged-in.model';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AppUser } from '../../../models/app-user.model';
@@ -32,7 +32,7 @@ export class RegisterComponent {
   fB = inject(FormBuilder);
   accountService = inject(AccountService);
 
-  userRes: LoggedIn | undefined | null;
+  userRes: LoggedInUser | undefined | null;
 
   // #region registerFg
   registerFg = this.fB.group({
@@ -91,7 +91,7 @@ export class RegisterComponent {
     };
 
     this.accountService.register(appUser).subscribe({
-      next: (res: LoggedIn | null) => {
+      next: (res: LoggedInUser | null) => {
         console.log(res);
 
         this.userRes = res;
