@@ -1,15 +1,20 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
-import { ReactiveFormsModule, FormsModule, FormBuilder, FormControl, Validators } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormsModule,
+  FormBuilder,
+  FormControl,
+  Validators,
+} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
-import { LoggedInUser } from '../../../models/logged-in.model';
 import { Login } from '../../../models/login.model';
 import { AccountService } from '../../../services/account.service';
-import { RouterLink } from "@angular/router";
+import { LoggedInUser } from '../../../models/logged-in.model';
 
 @Component({
   selector: 'app-login',
@@ -21,7 +26,6 @@ import { RouterLink } from "@angular/router";
     MatFormFieldModule,
     MatButtonModule,
     MatRadioModule,
-    RouterLink
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
@@ -32,10 +36,12 @@ export class LoginComponent {
   accountService = inject(AccountService);
 
   userRes: LoggedInUser | undefined | null;
+  // error: string | undefined;
 
+  // #region loginFg
   loginFg = this.fB.group({
-    userNameCtrl: ['', Validators.required],
-    passwordCtrl: ['', Validators.required],
+    userNameCtrl: ['', [Validators.required]],
+    passwordCtrl: ['', [Validators.required]],
   });
 
   get UserNameCtrl(): FormControl {
@@ -45,6 +51,7 @@ export class LoginComponent {
   get PasswordCtrl(): FormControl {
     return this.loginFg.get('passwordCtrl') as FormControl;
   }
+  // #endregion
 
   login(): void {
     let userIn: Login = {
@@ -53,11 +60,15 @@ export class LoginComponent {
     };
 
     this.accountService.login(userIn).subscribe({
-      next: (res: LoggedInUser | null) => {
-        console.log(res);
+      next: (response: LoggedInUser | null) => {
+        console.log(response);
 
-        this.userRes = res;
+        this.userRes = response;
       },
+      // error: (err) => {
+      //   console.log(err.error);
+      //   this.error = err.error;
+      // }
     });
   }
 }

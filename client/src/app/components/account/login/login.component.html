@@ -12,7 +12,6 @@
             <input type="text" [formControl]="PasswordCtrl" matInput placeholder="Your Password" />
         </mat-form-field>
 
-        <button (click)="login()" routerLink="/members/member-list" mat-raised-button
-            [disabled]="loginFg.invalid">Login</button>
+        <button type="button" (click)="login()" mat-raised-button [disabled]="loginFg.invalid">Login</button>
     </form>
 </section>

@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { LoggedInUser } from '../../../models/logged-in.model';
 import { HttpClient } from '@angular/common/http';
-import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators, } from '@angular/forms';
 import { AppUser } from '../../../models/app-user.model';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -9,8 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { AccountService } from '../../../services/account.service';
-import { RouterLink } from "@angular/router";
-
+import { LoggedInUser } from '../../../models/logged-in.model';
 
 @Component({
   selector: 'app-register',
@@ -22,7 +20,6 @@ import { RouterLink } from "@angular/router";
     MatFormFieldModule,
     MatButtonModule,
     MatRadioModule,
-    RouterLink
   ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',
@@ -95,8 +92,7 @@ export class RegisterComponent {
         console.log(res);
 
         this.userRes = res;
-
-      }
+      },
     });
   }
 }
