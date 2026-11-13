@@ -1,11 +1,5 @@
 using api.Extensions;
-using api.Interfaces;
-using api.InterFaces;
-using api.Repositories;
-using api.Repositorys;
-using api.Settings;
-using Microsoft.Extensions.Options;
-using MongoDB.Driver;
+
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
