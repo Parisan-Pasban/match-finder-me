@@ -41,14 +41,7 @@ public class MemberRepository : IMemberRepository
             return null;
         }
 
-        MemberDto memberDto = new MemberDto(
-                Email: user.Email,
-                UserName: user.UserName,
-                Age: user.Age,
-                Gender: user.Gender,
-                City: user.City,
-                Country: user.Country
-            );
+        MemberDto memberDto = Mappers.ConvertAppUserToMemberDto(user);
 
         return memberDto;
     }

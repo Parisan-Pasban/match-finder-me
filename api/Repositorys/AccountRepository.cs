@@ -32,10 +32,7 @@ public class AccountRepository : IAccountRepository
         await _collection.InsertOneAsync(userInput, null, cancellationToken);
 
         // DTO
-        LoggedInDto loggedInDto = new LoggedInDto(
-            UserName: userInput.UserName,
-            Age: userInput.Age
-        );
+        LoggedInDto loggedInDto = Mappers.ConvertAppUserToLoggedInDto(userInput);
 
         return loggedInDto;
     }
@@ -50,10 +47,7 @@ public class AccountRepository : IAccountRepository
             return null;
         }
 
-        LoggedInDto loggedRes = new LoggedInDto(
-            UserName: appUser.UserName,
-            Age: appUser.Age
-        );
+        LoggedInDto loggedRes = Mappers.ConvertAppUserToLoggedInDto(appUser);
 
         return loggedRes;
     }
