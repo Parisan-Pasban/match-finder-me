@@ -1,22 +1,22 @@
 using api.Extensions;
 
-
 var builder = WebApplication.CreateBuilder(args);
-// Add services to the container.
 
 builder.Services.AddApplicationService(builder.Configuration);
 
 builder.Services.AddRepositoryService();
 
+builder.Services.AddIdentityService(builder.Configuration);
+
 builder.Services.AddControllers();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-
 app.UseHttpsRedirection();
 
 app.UseCors();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
