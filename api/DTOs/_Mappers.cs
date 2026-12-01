@@ -4,12 +4,13 @@ namespace api.DTOs;
 
 public static class Mappers
 {
-    public static LoggedInDto ConvertAppUserToLoggedInDto(AppUser appUser)
+    public static LoggedInDto ConvertAppUserToLoggedInDto(AppUser appUser, string token)
     {
-        return new(
+        return new (
             Email: appUser.Email,
             UserName: appUser.UserName,
-            Age: appUser.Age
+            Age: appUser.Age,
+            Token: token
         );
     }
 
