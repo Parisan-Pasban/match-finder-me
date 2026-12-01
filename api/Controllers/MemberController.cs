@@ -2,6 +2,7 @@ using api.Controllers.Helper;
 using api.DTOs;
 using api.InterFaces;
 using api.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers;
@@ -30,6 +31,7 @@ public class MemberController(IMemberRepository memberRepository) : BaseApiContr
         return MemberDtos;
     }
 
+    [Authorize]
     [HttpGet("get-by-username/{userInput}")]
     public async Task<ActionResult<MemberDto>> GetByUserName(string userInput, CancellationToken cancellationToken)
     {
