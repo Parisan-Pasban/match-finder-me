@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers;
 
+[Authorize]
 public class MemberController(IMemberRepository memberRepository) : BaseApiController
 {
     [HttpGet("get-all")]
@@ -31,7 +32,6 @@ public class MemberController(IMemberRepository memberRepository) : BaseApiContr
         return MemberDtos;
     }
 
-    [Authorize]
     [HttpGet("get-by-username/{userInput}")]
     public async Task<ActionResult<MemberDto>> GetByUserName(string userInput, CancellationToken cancellationToken)
     {

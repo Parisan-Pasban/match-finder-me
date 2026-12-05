@@ -1,5 +1,4 @@
 import { HttpClient } from '@angular/common/http';
-// import { isPlatformBrowser } from '@angular/common';
 import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { LoggedInUser } from '../models/logged-in.model';
@@ -32,11 +31,12 @@ export class AccountService {
             this.setCurrentUser(response);
           }
 
+          this.router.navigateByUrl('/members/member-list')
+
           return null;
         }),
       );
 
-    this.router.navigateByUrl('/members/member-list')
 
     return result$;
   }
@@ -50,10 +50,11 @@ export class AccountService {
             // localStorage.setItem('userIn', JSON.stringify(res));
             this.setCurrentUser(res);
 
+            this.router.navigateByUrl('/members/member-list')
+
             return res;
           }
 
-          this.router.navigateByUrl('/members/member-list')
 
           return null;
         }),
