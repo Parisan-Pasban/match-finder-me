@@ -7,6 +7,7 @@ import { Login } from '../models/login.model';
 import { Member } from '../models/member.model';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root',
@@ -18,7 +19,7 @@ export class AccountService {
 
   loggedInUserSig = signal<LoggedInUser | null>(null);
 
-  private _baseApiUrl: string = 'http://localhost:5000/api/account/';
+  private _baseApiUrl: string = environment.baseApiUrl + 'user/';
 
   register(userInput: AppUser): Observable<LoggedInUser | null> {
     let result$: Observable<LoggedInUser | null> = this._http
@@ -26,8 +27,6 @@ export class AccountService {
       .pipe(
         map((response) => {
           if (response) {
-            // localStorage.setItem('userIn', JSON.stringify(response));
-
             this.setCurrentUser(response);
           }
 
@@ -36,7 +35,6 @@ export class AccountService {
           return null;
         }),
       );
-
 
     return result$;
   }
@@ -47,7 +45,6 @@ export class AccountService {
       .pipe(
         map((res) => {
           if (res) {
-            // localStorage.setItem('userIn', JSON.stringify(res));
             this.setCurrentUser(res);
 
             this.router.navigateByUrl('/members/member-list')
@@ -59,14 +56,6 @@ export class AccountService {
           return null;
         }),
       );
-
-    return result$;
-  }
-
-  getAll(): Observable<Member[]> {
-    let result$: Observable<Member[]> = this._http.get<Member[]>(
-      'http://localhost:5000/api/member/get-all',
-    );
 
     return result$;
   }
